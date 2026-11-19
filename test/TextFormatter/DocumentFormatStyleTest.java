@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
-import static org.junit.jupiter.api.Assertions.*;
 
 class DocumentFormatStyleTest {
     @Test
@@ -22,7 +21,7 @@ class DocumentFormatStyleTest {
 
         try (Scanner myReader = new Scanner(htmlPlainText)) {
             while (myReader.hasNextLine()) {
-                s += myReader.nextLine();
+                s += myReader.nextLine() + "\n";
             }
         } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");
@@ -32,6 +31,28 @@ class DocumentFormatStyleTest {
         System.out.println(htmlPlainText.exists());
         DocumentFormatStyle df = new DocumentFormatStyleHTML();
         Document d  = new Document(s, df, "htmlTestDoc");
+        d.performDocumentSave();
+
+    }
+
+    @Test
+    public void markdownDocumentTest(){
+        File markdownPlainText = new File("testResources/mdPlainText");
+        String s = "";
+
+        try (Scanner myReader = new Scanner(markdownPlainText)) {
+            while (myReader.hasNextLine()) {
+                s += myReader.nextLine() + "\n";
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+        System.out.println(markdownPlainText.exists());
+        System.out.println(s);
+        DocumentFormatStyle df = new DocumentFormatStyleMarkdown();
+        Document d  = new Document(s, df, "markdownTestDoc");
         d.performDocumentSave();
 
     }
