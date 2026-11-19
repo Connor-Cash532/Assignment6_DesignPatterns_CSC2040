@@ -1,5 +1,5 @@
 package TextFormatter;
 
 public class DocumentFormatStyleHTML implements DocumentFormatStyle{
-    public void displayFormat(){}
+    public void saveFormat(Document d){}
 }

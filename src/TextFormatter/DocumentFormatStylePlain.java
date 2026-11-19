@@ -1,6 +1,16 @@
 package TextFormatter;
 
-public class DocumentFormatStylePlain implements DocumentFormatStyle{
-    public void displayFormat(){}
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
+public class DocumentFormatStylePlain implements DocumentFormatStyle{
+    public void saveFormat(Document d){
+        Path filePath = Path.of(d.getDocumentName() + ".txt") ;
+        try{
+            Files.writeString(filePath, d.getDocumentContent());
+        } catch (IOException e){
+            e.printStackTrace();
+        }
+    }
 }

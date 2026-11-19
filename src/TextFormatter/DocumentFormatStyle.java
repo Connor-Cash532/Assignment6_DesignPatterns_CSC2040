@@ -1,6 +1,6 @@
 package TextFormatter;
 
 public interface DocumentFormatStyle{
-    public void displayFormat();
+    public void saveFormat(Document d);
 
 }
