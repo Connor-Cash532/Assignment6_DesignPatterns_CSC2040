@@ -1,0 +1,520 @@
+<html>
+<head>
+   <meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <meta NAME="Generator" CONTENT="Microsoft Word 97">
+   <meta NAME="Template" CONTENT="C:\Program Files\Microsoft Office\Office\html.dot">
+   <meta NAME="GENERATOR" CONTENT="Microsoft FrontPage 4.0">
+   <title>Design Criteria for Programming Languages</title>
+<script src="inclass.js" language="JavaScript">
+</script>
+</head>
+<body LINK="#0000FF" VLINK="#800080">
+
+<center>
+<h1>
+Design Criteria for Programming Languages</h1></center>
+
+<div ALIGN="right"><font size="1">last updated
+  <!-- #BeginDate format:Am2 -->8/24/21<!-- #EndDate -->
+  </font>
+  <form><input type="button" value="Screen Mode" onClick="openDisplay();"></form></div>
+What are the goals of the language?&nbsp; Below are a list of guiding principles
+in the design of programming languages.
+Most of which are listed in your textbook.<br>Principles may be conflicting.&nbsp; No language can accomplish all goals.
+<p><a name="Goals"></a></p>
+<hr>
+<h2>Language Goals</h2>
+<p>During 1950s--1960s - Compile programs to execute efficiently.&nbsp;</p>
+<ul>
+  <li>There was a direct connection between language features and hardware - integers, reals, goto statements</li>
+  <li>Programmers cheap; </li>
+  <li>Machines expensive; </li>
+  <li>Keep the machine busy</li>
+</ul>
+<p>But today</p>
+<ul>
+  <li>Compile programs that are built efficiently</li>
+  <li>CPU power and memory very cheap</li>
+  <li>Direct connection between language features and design concepts - encapsulation, records, inheritance, functionality, assertions</li>
+</ul>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a name="General"></a></h2>
+<p>&nbsp;</p>
+<hr>
+<h2>General attributes of a good language</h2>
+<p>
+<b>Clarity, simplicity, and unity</b> - provides both a framework for thinking about algorithms and a means of expressing those algorithms&nbsp;</p>
+<p>
+<b>Orthogonality</b> -every combination of features is meaningful</p>
+<p>
+<b>Naturalness for the application</b> - program structure reflects the logical structure of algorithm</p>
+<p>
+<b>Support for abstraction</b> - program data reflects problem being solved</p>
+<p>
+<b>Ease of program verification </b> - verifying that program correctly performs its required function&nbsp;</p>
+<p>
+<b>Programming environment</b> - external support for the language</p>
+<p>
+<b>Portability of programs</b> - transportability of the resulting programs from the computer on which they are developed to other computer systems</p>
+<p>
+<b>Cost of use</b> - program execution, program translation, program creation, and program maintenance</p>
+<p><img src="table.png" width="800" height="420"></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Effexec"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Efficiency of execution </h2>
+<p>This is the earliest of design criteria, because of small memories and slow
+execution.
+<br>&nbsp;FORTRAN had (has) statements that resembled machine instructions.
+<br>&nbsp;</p>
+<table BORDER COLS="2" WIDTH="100%">
+  <tr>
+    <td><font color="#0000FF"><tt>GOTO (10,20,30,40,50),I</tt>&nbsp;</font></td>
+
+    <td>FORTRAN's &quot;computed goto&quot;&nbsp;</td>
+  </tr>
+
+  <tr>
+    <td><font color="#0000FF"><tt>IF(A(I) - MID) 20,30,40</tt></font></td>
+
+    <td>&nbsp;FORTRAN's &quot;arithmetic if&quot;</td>
+  </tr>
+
+  <tr>
+    <td><font color="#0000FF">x &lt;&lt;= 3</font></td>
+
+    <td>C's bit pushing operators</td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+<p>
+<h2>
+<a NAME="Write"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Writability </h2>
+<p><b>This is the quality of expressivity in a language. Writability should be
+clear, concise, quick and correct</b></p>
+<p>&nbsp;APL is an extreme case</p>
+
+<p><kbd><font color="#0000FF">A &lt;- i 12 p 3 4</font></kbd> results in a 3x4 matrix initialized with consecutive integers:
+<blockquote>
+  <pre>[1 2 3 4]
+[5 6 7 8]
+[9 10 11 12]
+&nbsp;</pre>
+</blockquote>
+
+<p>&nbsp;LISP has simple, writable syntax in that data structures and program
+structures use same syntax.
+<p><tt>(f a<sub>1</sub> a<sub>2</sub> a<sub>3</sub> ... a<sub>n</sub>)
+</tt>is the statement and functional syntax
+(function name and arguments follow)<br>
+<font color="#0000FF">(+ 12 total)</font>
+<p>
+  <font color="#0000FF">(1 2 3 4 (5 6 ) 7 (9 10)))</font> is a data structure that can represent a tree like
+  structure, nested lists, matrices, etc.<br>
+  &nbsp;
+<h2>
+<a NAME="Read"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Readability </h2>
+<p> <b>The quality of a language that enables&nbsp; the reader (even non-programmers)
+  to understand the nature of the computation or algorithm.</b></p>
+<p>
+&nbsp;COBOL is the extreme example&nbsp;</p>
+<pre><font color="#0000FF"size="+1">IF NOT-END-OF-FILE-FLAG THEN
+&nbsp;&nbsp;&nbsp;&nbsp; PERFORM 100-READ-NEXT-DATA-SET
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VARYING I FROM 1 TO 10
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AT END PERFORM 999-UNEXPECTED-EOF.</font></pre>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Code"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Efficient executable code</h2>
+<p>&nbsp;
+<b>Optimizability:</b></p>
+<p>C</p>
+<ul>
+  <li>
+statically declared variables (vs stack based variables) are easy to reference</li>
+
+  <li>
+constants (<font color="#0000FF">#define</font>)</li>
+
+  <li>
+register variables</li>
+
+  <li> <font color="#0000FF">++</font> (add 1 operation)</li>
+</ul>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Trans"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Efficiency of translation </h2>
+<p>
+<b>How fast is the compiler or interpreter?</b></p>
+<p>Pascal is easy</p>
+<ul>
+  <li>
+1 pass compilation is possible</li>
+
+  <li>
+&quot;define it before you use it&quot; rule</li>
+</ul>
+Algol has some slow features
+<ul>
+  <li>
+call-by-name parameter passing</li>
+
+  <li>
+procedural parameters (in Pascal too)</li>
+</ul>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Rely"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Reliabililty </h2>
+<p>
+<b>Assurance that a program does not behave unexpectedly.</b>
+<br>e.g. array bounds checking</p>
+<ul>
+  <li>
+can be done statically in some cases</li>
+
+  <li>
+or generate code to watch for out of bounds</li>
+</ul>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Impl"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Implementability </h2>
+<p>
+<b>This is the efficiency with which a translator can be written</b></p>
+<ul>
+  <li>
+Algol as designed was a stack based language but computers at the time
+didn't have stacks as part of the architecture</li>
+
+  <li>
+recursion implementation is difficult without a stack</li>
+
+  <li>
+FORTRAN EQUIVALENCE statement (a classic algorithms problem)</li>
+</ul>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Maint"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Maintainability
+<b>&nbsp;</b></h2>
+<p>
+<b>The ease of which errors can be found and corrected and new features added</b>
+<br>This supplants writability.
+<br>Consider C++, Java, Ada and Modula-3</p>
+<ul>
+  <li>
+modules and packages</li>
+
+  <li>
+information hiding</li>
+
+  <li>
+software engineering techniques</li>
+</ul>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Gen"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Generality </h2>
+<p>
+<b>The avoidance of special cases and generalizing related constructs into one
+construct</b></p>
+<ul>
+  <li>
+Pascal has 3 different loop structures (while, repeat, and for)--not a
+good example of generality</li>
+
+  <li>
+Ada has 1 loop structure with variations -- a good example of generality</li>
+</ul>
+<tt><font color="#0000FF">loop ... end loop</font></tt>
+
+<p><font color="#0000FF"><tt>for i=1..n loop ... end loop</tt>
+</font>
+<p><font color="#0000FF"><tt>while cond loop ... end loop</tt>
+</font>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Orth"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Orthogonality </h2>
+<p>
+<b>Independent functions should be controlled by independent mechanisms</b></p>
+<ul>
+  <li>
+constructs should not behave differently in different contexts</li>
+
+  <li>
+the interaction between two independent functions should be a useful feature</li>
+
+  <li>
+every combination of features is meaningful</li>
+</ul>
+
+<p>Example of Pascal's data types and input/output&nbsp; (C is similar)</p>
+<div align="center">
+  <center>
+  <table border="1" width="35%">
+    <tr>
+      <th width="56%">Data Type</th>
+      <th width="44%">I/O</th>
+    </tr>
+    <tr>
+      <td width="56%">char</td>
+      <td width="44%">yes</td>
+    </tr>
+    <tr>
+      <td width="56%">integer</td>
+      <td width="44%">yes</td>
+    </tr>
+    <tr>
+      <td width="56%">real</td>
+      <td width="44%">yes</td>
+    </tr>
+    <tr>
+      <td width="56%">boolean</td>
+      <td width="44%">yes</td>
+    </tr>
+    <tr>
+      <td width="56%">enum</td>
+      <td width="44%">no</td>
+    </tr>
+  </table>
+  </center>
+</div>
+
+<h3>
+Benefit of Orthogonality for Programmers</h3>
+
+<ul>
+  <li>
+    <b>m</b> options on x axis</li>
+
+  <li>
+    <b>n </b>options on y axis</li>
+
+  <li>
+    <b>mn</b> interactions</li>
+
+  <li>
+    <b>m+n</b> facts to learn</li>
+
+  <li>
+    <b>e</b> exceptions</li>
+
+  <li>
+    <b>m+n+e</b> facts and exceptions to be learned</li>
+
+  <li>
+    <b>mn-e</b> features</li>
+
+  <li>
+want <b>m+n+e &lt;&lt; mn-e</b></li>
+</ul>
+
+<h2>&nbsp;</h2>
+
+<h2>
+<a NAME="Uniform"></a></h2>
+
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Uniformity </h2>
+<p>
+<b>The consistency of appearance and behavior of language constructs</b><b></b></p>
+
+<p>Pascal, for example
+<ul>
+  <li>
+REPEAT-UNTIL vs WHILE DO BEGIN ... END</li>
+
+  <li>
+; terminator vs separator</li>
+</ul>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Simp"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Simplicity</h2>
+<p>&nbsp;
+<b>keep it simple</b></p>
+<ul>
+  <li>
+Pascal's success</li>
+
+  <li>
+BASIC was simple but lacked declarations and blocks</li>
+
+  <li>
+Java tried to simplify C++</li>
+</ul>
+
+<h2>
+Expressiveness</h2>
+<b>Having enough features to be available as needed for the realm of applications</b>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+Preciseness</h2>
+<b>A measure of how well a language has features for slight variations</b>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Ind"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Machine independence (portability)</h2>
+<p>
+<b>The features of a language should not be developed with a bias for a
+particular machine</b></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+Security</h2>
+<b>Language violations of definition should not escape detection</b>
+<ul>
+  <li>
+e.g. FORTRAN separate compilations</li>
+</ul>
+
+<ol>
+  <li>
+may have a mismatch of parameters to arguments</li>
+
+  <li>
+reason for C prototypes</li>
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Reg"></a></h2>
+<p>&nbsp;</p>
+<hr WIDTH="100%">
+<h2>Regularity (consistency)</h2>
+<p>&nbsp;
+<b>Having consistency with accepted notations and conventions</b></p>
+<ul>
+  <li>
+e.g. free format and fixed format</li>
+</ul>
+FORTRAN classic
+
+(also example of orthogonal problems)
+<pre><font size="+1" color="#0000FF">DO 99 I=1.100</font></pre>
+<h2>&nbsp;</h2>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>
+<a NAME="Exten"></a></h2>
+<hr WIDTH="100%">
+<h2>Extensibility </h2>
+<p>
+<b>The ability to add features to the language</b></p>
+<ul>
+  <li>
+MACROs in assembler</li>
+
+  <li>
+#define in C</li>
+
+  <li>
+FORTH allows definition of new structures</li>
+
+  <li>
+LISP allow definition of new functions (everything is a function)</li>
+
+  <li>
+operator overloading in Ada and C++</li>
+
+  <li>
+class definitions in object oriented languages</li>
+</ul>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;<a name="Welldef"></a></p>
+<p>&nbsp;</p>
+<hr>
+<h2>Well Defined Descriptions</h2>
+<p>Syntax is defined with BNF and Extended BNF.&nbsp; These well formed
+definitions are used directly in the translation process.</p>
+<p>Attempts have been made to formalize the expression of semantics.&nbsp; This
+has not made it into the main stream.</p>
+<p>These issues will be taken up in the exercises and compiler labs.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</body>
+</html>
