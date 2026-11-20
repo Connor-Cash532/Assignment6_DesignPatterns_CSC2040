@@ -27,3 +27,11 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+/changeDocV1.txt
+/changeDocV2.html
+/changeDocV3.md
+/htmlTestDoc.html
+/jsonTestDoc.json
+/markdownTestDoc.md
+/PlainText.txt
+/xmlTestDoc.xml
