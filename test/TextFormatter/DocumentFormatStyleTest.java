@@ -97,4 +97,45 @@ class DocumentFormatStyleTest {
         d.performDocumentSave();
     }
 
+    @Test
+    public void customTypeXML(){
+        File xmlPlainText = new File("testResources/xmlPlainText");
+        String s = "";
+
+        try (Scanner myReader = new Scanner(xmlPlainText)) {
+            while (myReader.hasNextLine()) {
+                s += myReader.nextLine() + "\n";
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+        System.out.println(xmlPlainText.exists());
+        System.out.println(s);
+        DocumentFormatStyle df = new DocumentFormatStyleCustom("xml");
+        Document d  = new Document(s, df, "xmlTestDoc");
+        d.performDocumentSave();
+    }
+
+    @Test
+    public void customTypeJson(){
+        File jsonPlainText = new File("testResources/jsonPlainText");
+        String s = "";
+
+        try (Scanner myReader = new Scanner(jsonPlainText)) {
+            while (myReader.hasNextLine()) {
+                s += myReader.nextLine() + "\n";
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+        System.out.println(jsonPlainText.exists());
+        System.out.println(s);
+        DocumentFormatStyle df = new DocumentFormatStyleCustom("json");
+        Document d  = new Document(s, df, "jsonTestDoc");
+        d.performDocumentSave();
+    }
 }
