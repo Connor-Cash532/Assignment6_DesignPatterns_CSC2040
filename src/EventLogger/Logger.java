@@ -20,4 +20,9 @@ public class Logger {
     public ArrayList<Log> getLogHistory() {
         return logHistory;
     }
+
+    public void writeLogToConsole(Log c){
+        logHistory.add(c);
+        System.out.println(c);
+    }
 }
