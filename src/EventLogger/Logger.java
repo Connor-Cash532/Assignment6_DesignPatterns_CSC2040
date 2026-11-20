@@ -1,5 +1,7 @@
 package EventLogger;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class Logger {
@@ -24,5 +26,18 @@ public class Logger {
     public void writeLogToConsole(Log c){
         logHistory.add(c);
         System.out.println(c);
+    }
+
+    public void writeLogToFile(Log c){
+        logHistory.add(c);
+
+        try {
+            FileWriter myWriter = new FileWriter("systemLOGS.log");
+            myWriter.write(c.toString());
+            myWriter.close();
+            logHistory.add(c);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
