@@ -30,4 +30,16 @@ public class Document {
     public void performDocumentSave(){
         documentFormat.saveFormat(this);
     }
+
+    public void setDocumentFormat(DocumentFormatStyle documentFormat) {
+        this.documentFormat = documentFormat;
+    }
+
+    public void setDocumentName(String documentName) {
+        this.documentName = documentName;
+    }
+
+    public void setDocumentContent(String documentContent) {
+        this.documentContent = documentContent;
+    }
 }
