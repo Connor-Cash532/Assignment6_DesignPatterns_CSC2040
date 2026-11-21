@@ -33,10 +33,12 @@ public class Logger {
     }
 
     public void addOutputMethod(String newOutputDestination, Consumer<Log> newLoggerMethod){
-        outputMethods.put(newOutputDestination, logArg -> {logHistory.add(logArg);
-            newLoggerMethod.accept(logArg);
-            archiveLogsPeriodically();
-        });
+        if(!outputMethods.containsKey(newOutputDestination)){
+            outputMethods.put(newOutputDestination, logArg -> {logHistory.add(logArg);
+                newLoggerMethod.accept(logArg);
+                archiveLogsPeriodically();
+            });
+        }
     }
     public void logMessage(Log c){
         outputMethods.get(logOutputDestination).accept(c);
