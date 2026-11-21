@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class LoggerTest {
     @Test
     void testAddLog(){
-        Log c = new Log("LOW");
+        Log c = new Log("LOW", "LOGMESSAGELOGEXAMPLE");
         Logger logr = Logger.getInstance();
         logr.logMessage(c);
         logr.setLogOutputDestination("FILE");
