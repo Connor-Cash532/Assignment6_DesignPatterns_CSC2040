@@ -1,0 +1,9 @@
+package NotificationsSystem;
+
+import java.util.ArrayList;
+
+public abstract class NotificationSystem {
+    protected String channelType;
+    protected ArrayList<String> notifications;
+    public abstract void notificationFunctionality();
+}
