@@ -1,19 +1,39 @@
 package EventLogger;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.*;
+import java.io.*;
+import java.util.function.Consumer;
 
 public class Logger {
     public static Logger uniqueInstance;
 
     private HashSet<Log> archivedLogs = new HashSet<>();
     private ArrayList<Log> logHistory;
+    private String logOutputDestination;
+    private HashMap<String, Consumer<Log>> outputMethods;
+
+    private HashMap<String, Consumer<Log>> generateOutputMethods(){
+        HashMap<String, Consumer<Log>> tempSet = new HashMap<>();
+        tempSet.put("FILE", logArg -> writeLogToFile(logArg));
+        tempSet.put("CONSOLE", logArg -> writeLogToConsole(logArg));
+        return tempSet;
+    }
     private Logger(){
+        logOutputDestination = "CONSOLE";
+        outputMethods = generateOutputMethods();
         logHistory = new ArrayList<>();
     }
 
+    public void setLogOutputDestination(String logOutputDestination) {
+        if(outputMethods.containsKey(logOutputDestination.toUpperCase()))
+            this.logOutputDestination = logOutputDestination;
+        else
+            System.out.println("ERROR: Not a possible log destination");
+    }
+
+    public void logMessage(Log c){
+        outputMethods.get(logOutputDestination).accept(c);
+    }
     public static synchronized Logger getInstance() {
         if (uniqueInstance == null) {
             uniqueInstance = new Logger();
@@ -25,13 +45,13 @@ public class Logger {
         return logHistory;
     }
 
-    public void writeLogToConsole(Log c){
+    private void writeLogToConsole(Log c){
         logHistory.add(c);
         archiveLogsPeriodically();
         System.out.println(c);
     }
 
-    public void writeLogToFile(Log c){
+    private void writeLogToFile(Log c){
         logHistory.add(c);
 
         try {
