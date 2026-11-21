@@ -3,6 +3,7 @@ package EventLogger;
 import java.util.*;
 import java.io.*;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class Logger {
     public static Logger uniqueInstance;
@@ -31,6 +32,12 @@ public class Logger {
             System.out.println("ERROR: Not a possible log destination");
     }
 
+    public void addOutputMethod(String newOutputDestination, Consumer<Log> newLoggerMethod){
+        outputMethods.put(newOutputDestination, logArg -> {logHistory.add(logArg);
+            newLoggerMethod.accept(logArg);
+            archiveLogsPeriodically();
+        });
+    }
     public void logMessage(Log c){
         outputMethods.get(logOutputDestination).accept(c);
     }
