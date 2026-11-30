@@ -25,4 +25,11 @@ class NotificationTests {
         b1.sendNotification("Example Notification");
     }
 
+    @Test
+    public void testSlackNotifications(){
+        NotificationSystem b1 = new BasicNotifications();
+        b1 = new SlackNotificationDecorator(b1, "slack_user-999");
+        b1.sendNotification("Example Notification");
+    }
+
 }
