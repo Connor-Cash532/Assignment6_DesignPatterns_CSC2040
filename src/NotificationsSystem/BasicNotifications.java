@@ -1,9 +1,11 @@
 package NotificationsSystem;
 
 public class BasicNotifications extends NotificationSystem{
+    public BasicNotifications(){
+        this.channelType = "Basic Notification System";
+    }
     public void sendNotification(String notification){
-        for(String s : super.notifications){
-            System.out.println(s);
-        }
+        System.out.println(channelType);
+        System.out.println(notification);
     }
 }
