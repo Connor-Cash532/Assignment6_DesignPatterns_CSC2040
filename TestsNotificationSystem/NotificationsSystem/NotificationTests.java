@@ -18,4 +18,11 @@ class NotificationTests {
         b1.sendNotification("Example Notification");
     }
 
+    @Test
+    public void testEmailNotification(){
+        NotificationSystem b1 = new BasicNotifications();
+        b1 = new EmailNotificationDecorator(b1, "sudoku@aol.com");
+        b1.sendNotification("Example Notification");
+    }
+
 }
