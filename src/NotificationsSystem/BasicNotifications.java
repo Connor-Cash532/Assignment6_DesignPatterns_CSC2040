@@ -1,5 +1,7 @@
 package NotificationsSystem;
 
+import java.util.ArrayList;
+
 public class BasicNotifications extends NotificationSystem{
     public BasicNotifications(){
         this.channelType = "Basic Notification System";

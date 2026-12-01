@@ -24,7 +24,7 @@ public class CustomNotificationDecorator extends NotificationDecorator{
     }
 
     @Override
-    public String getAllSystemTypes() {
+    public String getChannelType() {
         return toBeDecorated.getChannelType() + " and custom notifications";
     }
 }

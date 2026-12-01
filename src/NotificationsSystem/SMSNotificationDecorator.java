@@ -3,6 +3,8 @@ package NotificationsSystem;
 import NotificationsSystem.NotificationDecorator;
 import NotificationsSystem.NotificationSystem;
 
+import java.util.ArrayList;
+
 public class SMSNotificationDecorator extends NotificationDecorator{
     private NotificationSystem toBeDecorated;
 
@@ -18,7 +20,6 @@ public class SMSNotificationDecorator extends NotificationDecorator{
         System.out.println();
         System.out.println("SMS message sent to phone number: " + phoneNumber);
         System.out.println("Notification: " + notification);
-
     }
 
     public String getPhoneNumber() {
@@ -26,7 +27,7 @@ public class SMSNotificationDecorator extends NotificationDecorator{
     }
 
     @Override
-    public String getAllSystemTypes() {
+    public String getChannelType() {
         return toBeDecorated.getChannelType() + " and sms notifications";
     }
 }

@@ -1,4 +1,5 @@
 package NotificationsSystem;
+import java.util.ArrayList;
 
 public class SlackNotificationDecorator extends NotificationDecorator{
     private NotificationSystem toBeDecorated;
@@ -18,7 +19,7 @@ public class SlackNotificationDecorator extends NotificationDecorator{
     }
 
     @Override
-    public String getAllSystemTypes() {
+    public String getChannelType() {
         return toBeDecorated.getChannelType() + " and slack notifications";
     }
 }

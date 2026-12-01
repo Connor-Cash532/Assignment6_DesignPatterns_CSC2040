@@ -1,5 +1,7 @@
 package NotificationsSystem;
 
+import java.util.ArrayList;
+
 public class EmailNotificationDecorator extends NotificationDecorator{
     private NotificationSystem toBeDecorated;
 
@@ -15,11 +17,10 @@ public class EmailNotificationDecorator extends NotificationDecorator{
         System.out.println();
         System.out.println("Email sent to: " + email);
         System.out.println("Notification: " + notification);
-
     }
 
     @Override
-    public String getAllSystemTypes() {
+    public String getChannelType() {
         return toBeDecorated.getChannelType() + " and email notifications";
     }
 }
