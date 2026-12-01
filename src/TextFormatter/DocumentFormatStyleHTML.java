@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class DocumentFormatStyleHTML implements DocumentFormatStyle{
+    // Method implements user story 5 for html docs
     @Override
     public void saveFormat(Document d){
         Path filePath = Path.of(d.getDocumentName() + ".html") ;

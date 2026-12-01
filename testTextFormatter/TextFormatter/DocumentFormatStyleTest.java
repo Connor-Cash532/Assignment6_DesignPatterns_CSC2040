@@ -7,6 +7,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 class DocumentFormatStyleTest {
+    //Execution test for user story 1
     @Test
     public void plainDocumentTest(){
         DocumentFormatStyle df = new DocumentFormatStylePlain();
@@ -14,6 +15,7 @@ class DocumentFormatStyleTest {
         d.performDocumentSave();
     }
 
+    //Execution test for user story 2
     @Test
     public void htmlDocumentTest(){
         File htmlPlainText = new File("testResources/htmlPlainText");
@@ -35,6 +37,7 @@ class DocumentFormatStyleTest {
 
     }
 
+    //Execution test for 3
     @Test
     public void markdownDocumentTest(){
         File markdownPlainText = new File("testResources/mdPlainText");
@@ -56,6 +59,7 @@ class DocumentFormatStyleTest {
         d.performDocumentSave();
     }
 
+    // Execution test for user story 4
     @Test
     public void changeDocFormat(){
         File markdownPlainText = new File("testResources/mdPlainText");
@@ -97,6 +101,7 @@ class DocumentFormatStyleTest {
         d.performDocumentSave();
     }
 
+    // Execution test for user story 6
     @Test
     public void customTypeXML(){
         File xmlPlainText = new File("testResources/xmlPlainText");
@@ -118,6 +123,7 @@ class DocumentFormatStyleTest {
         d.performDocumentSave();
     }
 
+    // Execution test for user story 6
     @Test
     public void customTypeJson(){
         File jsonPlainText = new File("testResources/jsonPlainText");

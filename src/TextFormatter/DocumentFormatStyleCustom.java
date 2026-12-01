@@ -10,6 +10,8 @@ public class DocumentFormatStyleCustom implements DocumentFormatStyle{
     public DocumentFormatStyleCustom(String dt){
         docType = dt;
     }
+
+    // Method implements user story 5 for custom docs
     @Override
     public void saveFormat(Document d){
         if(docType != null){
