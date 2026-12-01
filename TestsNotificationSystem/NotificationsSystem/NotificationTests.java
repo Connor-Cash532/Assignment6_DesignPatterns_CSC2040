@@ -40,4 +40,32 @@ class NotificationTests {
         b1.sendNotification("Example Notification");
     }
 
+    @Test
+    public void testCustomChannel(){
+        NotificationSystem b1 = new BasicNotifications();
+        b1 = new CustomNotificationDecorator(b1, "What's App", "Matt Reeves");
+        b1.sendNotification("Example Notification");
+    }
+
+    @Test
+    public void testCustomChannelNoReceiver(){
+        NotificationSystem b1 = new BasicNotifications();
+        b1 = new CustomNotificationDecorator(b1, "What's App", null);
+        b1.sendNotification("Example Notification");
+    }
+
+    @Test
+    public void testCustomChannelNoSystemIDAndNoReceiver(){
+        NotificationSystem b1 = new BasicNotifications();
+        b1 = new CustomNotificationDecorator(b1, null, null);
+        b1.sendNotification("Example Notification");
+    }
+
+    @Test
+    public void testCustomChannelNoSystemID(){
+        NotificationSystem b1 = new BasicNotifications();
+        b1 = new CustomNotificationDecorator(b1, null, "Matt");
+        b1.sendNotification("Example Notification");
+    }
+
 }
