@@ -14,6 +14,10 @@ public class EmailNotificationDecorator extends NotificationDecorator{
     @Override
     public void sendNotification(String notification) {
         toBeDecorated.sendNotification(notification);
+
+        if(!isEnabled)
+            return;
+
         System.out.println();
         System.out.println("Email sent to: " + email);
         System.out.println("Notification: " + notification);
@@ -21,6 +25,8 @@ public class EmailNotificationDecorator extends NotificationDecorator{
 
     @Override
     public String getChannelType() {
+        if(!isEnabled)
+            return toBeDecorated.getChannelType();
         return toBeDecorated.getChannelType() + " and email notifications";
     }
 }

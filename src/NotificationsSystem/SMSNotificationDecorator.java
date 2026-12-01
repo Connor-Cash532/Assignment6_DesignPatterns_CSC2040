@@ -17,6 +17,10 @@ public class SMSNotificationDecorator extends NotificationDecorator{
     @Override
     public void sendNotification(String notification) {
         toBeDecorated.sendNotification(notification);
+
+        if(!isEnabled)
+            return;
+
         System.out.println();
         System.out.println("SMS message sent to phone number: " + phoneNumber);
         System.out.println("Notification: " + notification);
@@ -28,6 +32,8 @@ public class SMSNotificationDecorator extends NotificationDecorator{
 
     @Override
     public String getChannelType() {
+        if(!isEnabled)
+            return toBeDecorated.getChannelType();
         return toBeDecorated.getChannelType() + " and sms notifications";
     }
 }

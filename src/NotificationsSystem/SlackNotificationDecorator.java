@@ -13,6 +13,10 @@ public class SlackNotificationDecorator extends NotificationDecorator{
     @Override
     public void sendNotification(String notification) {
         toBeDecorated.sendNotification(notification);
+
+        if(!isEnabled)
+            return;
+
         System.out.println();
         System.out.println("Slack Direct Message sent to: " + slackAccount);
         System.out.println("Notification: " + notification);
@@ -20,6 +24,8 @@ public class SlackNotificationDecorator extends NotificationDecorator{
 
     @Override
     public String getChannelType() {
+        if(!isEnabled)
+            return toBeDecorated.getChannelType();
         return toBeDecorated.getChannelType() + " and slack notifications";
     }
 }

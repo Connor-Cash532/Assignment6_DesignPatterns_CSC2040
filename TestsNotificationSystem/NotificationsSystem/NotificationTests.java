@@ -98,5 +98,30 @@ class NotificationTests {
         System.out.println(systemSender.getNotifications());
     }
 
+    @Test
+    public void disableChannel(){
+        NotificationSenderAndTracker systemSender = new NotificationSenderAndTracker();
 
+        systemSender.addDecorator(new SMSNotificationDecorator(systemSender.getNotifSystem(), "999-1819-1919"));
+        systemSender.sendNotification("Example Notification");
+
+        systemSender.disableChannel(new SMSNotificationDecorator(systemSender.getNotifSystem(), "999-1819-1919"));
+
+        systemSender.sendNotification("Example Notification2");
+    }
+
+    @Test
+    public void enableChannel(){
+        NotificationSenderAndTracker systemSender = new NotificationSenderAndTracker();
+
+        systemSender.addDecorator(new SMSNotificationDecorator(systemSender.getNotifSystem(), "999-1819-1919"));
+        systemSender.sendNotification("Example Notification");
+
+        systemSender.disableChannel(new SMSNotificationDecorator(systemSender.getNotifSystem(), "999-1819-1919"));
+
+        systemSender.sendNotification("Example Notification2");
+        systemSender.enableChannel(new SMSNotificationDecorator(systemSender.getNotifSystem(), "999-1819-1919"));
+        systemSender.sendNotification("Example Notification3");
+
+    }
 }

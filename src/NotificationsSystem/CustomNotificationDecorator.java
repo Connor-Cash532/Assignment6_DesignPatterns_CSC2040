@@ -13,6 +13,10 @@ public class CustomNotificationDecorator extends NotificationDecorator{
     @Override
     public void sendNotification(String notification) {
         toBeDecorated.sendNotification(notification);
+
+        if(!isEnabled)
+            return;
+
         System.out.println();
         System.out.println("Custom Notification");
         if(customSystemID != null)
@@ -25,6 +29,8 @@ public class CustomNotificationDecorator extends NotificationDecorator{
 
     @Override
     public String getChannelType() {
+        if(!isEnabled)
+            return toBeDecorated.getChannelType();
         return toBeDecorated.getChannelType() + " and custom notifications";
     }
 }
