@@ -21,6 +21,10 @@ public class SMSNotificationDecorator extends NotificationDecorator{
 
     }
 
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
     @Override
     public String getAllSystemTypes() {
         return toBeDecorated.getChannelType() + " and sms notifications";

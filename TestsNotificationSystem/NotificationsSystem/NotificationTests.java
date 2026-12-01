@@ -76,4 +76,12 @@ class NotificationTests {
         b1 = new SlackNotificationDecorator(b1, "SLACKaccountYE");
         b1.sendNotification("Example Notification");
     }
+
+    @Test
+    public void reusableNotificationChannels(){
+        NotificationSystem b1 = new BasicNotifications();
+        b1 = new SMSNotificationDecorator(b1, "999-1819-1919");
+        b1 = new SMSNotificationDecorator(b1, "773-1234-4132");
+        b1.sendNotification("Example Notification");
+    }
 }
