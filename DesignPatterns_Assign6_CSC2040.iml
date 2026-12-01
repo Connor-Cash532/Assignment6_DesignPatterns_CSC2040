@@ -6,6 +6,9 @@
       <sourceFolder url="file://$MODULE_DIR$/EventLoggerResources" type="java-test-resource" />
       <sourceFolder url="file://$MODULE_DIR$/EventLoggerTests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/TestsNotificationSystem" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/testResourcesTextFormatter" type="java-test-resource" />
+      <sourceFolder url="file://$MODULE_DIR$/testTextFormatter" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
